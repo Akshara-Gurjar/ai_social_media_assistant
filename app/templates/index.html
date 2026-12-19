@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SocialSync AI | Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .stats-section {
+            margin: 35px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            border-radius: 12px;
+            background: var(--card-bg, #ffffff);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .sentiment-section {
+            margin-top: 30px;
+        }
+
+        .sentiment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .sentiment-item {
+            padding: 16px;
+            border-radius: 10px;
+            background: var(--card-bg, #ffffff);
+            text-align: center;
+        }
+
+        .sentiment-item strong {
+            display: block;
+            font-size: 24px;
+            margin-top: 8px;
+        }
+
+        #statsMessage {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header dashboard-header">
+    <h1>SocialSync AI</h1>
+    <p>AI-Powered Social Media Marketing Assistant</p>
+    <p class="dashboard-tagline">
+        Plan, Create, Analyze and Manage Your Social Media
+    </p>
+</header>
+
+<main class="container dashboard-container">
+
+    <section class="welcome-section">
+        <h2>Welcome to SocialSync AI</h2>
+        <p>
+            Your all-in-one AI assistant for smarter social media marketing.
+            Choose a module to get started.
+        </p>
+    </section>
+
+    <!-- Live Dashboard Statistics -->
+    <section class="stats-section">
+        <h2>Dashboard Overview</h2>
+
+        <div class="stats-grid">
+
+            <article class="stat-card">
+                <h3>Total Calendars</h3>
+                <div class="stat-number" id="totalCalendars">--</div>
+            </article>
+
+            <article class="stat-card">
+                <h3>Total Captions</h3>
+                <div class="stat-number" id="totalCaptions">--</div>
+            </article>
+
+            <article class="stat-card">
+                <h3>Sentiment Analyses</h3>
+                <div class="stat-number" id="totalSentiments">--</div>
+            </article>
+
+            <article class="stat-card">
+                <h3>Total Activities</h3>
+                <div class="stat-number" id="totalActivities">--</div>
+            </article>
+
+        </div>
+
+        <p id="statsMessage">Loading dashboard statistics...</p>
+
+        <div class="sentiment-section">
+            <h3>Sentiment Overview</h3>
+
+            <div class="sentiment-grid">
+
+                <div class="sentiment-item">
+                    Positive
+                    <strong id="positiveCount">--</strong>
+                </div>
+
+                <div class="sentiment-item">
+                    Negative
+                    <strong id="negativeCount">--</strong>
+                </div>
+
+                <div class="sentiment-item">
+                    Neutral
+                    <strong id="neutralCount">--</strong>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modules -->
+    <section class="dashboard-grid">
+
+        <article class="dashboard-card">
+            <div class="dashboard-icon">📅</div>
+            <h2>Content Calendar</h2>
+            <p>
+                Generate AI-powered social media content calendars
+                based on your business, audience and marketing goals.
+            </p>
+            <a href="/calendar" class="dashboard-button">
+                Generate Calendar
+            </a>
+        </article>
+
+        <article class="dashboard-card">
+            <div class="dashboard-icon">✍️</div>
+            <h2>Caption Generator</h2>
+            <p>
+                Create engaging social media captions with hashtags,
+                brand tone and multiple variations.
+            </p>
+            <a href="/captions" class="dashboard-button">
+                Generate Captions
+            </a>
+        </article>
+
+        <article class="dashboard-card">
+            <div class="dashboard-icon">🧠</div>
+            <h2>Sentiment Analysis</h2>
+            <p>
+                Analyze customer feedback and identify positive,
+                negative or neutral sentiment using Machine Learning.
+            </p>
+            <a href="/sentiment" class="dashboard-button">
+                Analyze Sentiment
+            </a>
+        </article>
+
+        <article class="dashboard-card">
+            <div class="dashboard-icon">📊</div>
+            <h2>History</h2>
+            <p>
+                Access previously saved calendars, captions
+                and sentiment analysis results.
+            </p>
+            <a href="/history" class="dashboard-button">
+                View History
+            </a>
+        </article>
+
+    </section>
+
+    <!-- Platform Features -->
+    <section class="dashboard-info">
+        <h2>Platform Features</h2>
+
+        <div class="feature-list">
+            <p>✓ AI-powered content generation</p>
+            <p>✓ Automated caption creation</p>
+            <p>✓ Machine Learning sentiment prediction</p>
+            <p>✓ MySQL-based result storage</p>
+            <p>✓ Saved history and result management</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Powered by Gemini AI | SocialSync AI</p>
+</footer>
+
+<!-- Load Live Dashboard Statistics -->
+<script>
+    async function loadDashboardStats() {
+        const message = document.getElementById("statsMessage");
+
+        try {
+            const response = await fetch("/api/dashboard/stats");
+
+            if (!response.ok) {
+                throw new Error("Unable to fetch dashboard statistics.");
+            }
+
+            const result = await response.json();
+
+            if (!result.success) {
+                throw new Error("Statistics API returned an error.");
+            }
+
+            const data = result.data;
+
+            document.getElementById("totalCalendars").textContent =
+                data.total_calendars;
+
+            document.getElementById("totalCaptions").textContent =
+                data.total_captions;
+
+            document.getElementById("totalSentiments").textContent =
+                data.total_sentiments;
+
+            document.getElementById("totalActivities").textContent =
+                data.total_activities;
+
+            document.getElementById("positiveCount").textContent =
+                data.sentiment_counts.positive;
+
+            document.getElementById("negativeCount").textContent =
+                data.sentiment_counts.negative;
+
+            document.getElementById("neutralCount").textContent =
+                data.sentiment_counts.neutral;
+
+            message.textContent = "Dashboard statistics loaded successfully.";
+
+        } catch (error) {
+            console.error("Dashboard Statistics Error:", error);
+            message.textContent =
+                "Unable to load statistics. Please refresh the page.";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadDashboardStats);
+</script>
+
+</body>
+</html>

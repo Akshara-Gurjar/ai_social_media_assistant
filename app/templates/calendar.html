@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Social Media Marketing Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>SocialSync AI</h1>
+        <p>AI-Powered Social Media Marketing Assistant</p>
+    </header>
+
+    <main class="container">
+
+        <section class="form-section">
+            <h2>Generate Content Calendar</h2>
+            <p>Enter your business details to create an AI-powered calendar.</p>
+
+            <form id="calendarForm">
+
+                <label>Business Name</label>
+                <input type="text" name="business_name" required
+                       placeholder="Urban Brew Cafe">
+
+                <label>Business Description</label>
+                <textarea name="business_description" required
+                          placeholder="Describe your business"></textarea>
+
+                <label>Target Audience</label>
+                <input type="text" name="target_audience" required
+                       placeholder="Students aged 18 to 35">
+
+                <label>Social Media Platform</label>
+                <select name="platform" required>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="X">X</option>
+                </select>
+
+                <label>Marketing Goal</label>
+                <select name="marketing_goal" required>
+                    <option value="Brand Awareness">Brand Awareness</option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Lead Generation">Lead Generation</option>
+                    <option value="Sales">Sales</option>
+                </select>
+
+                <div class="date-row">
+                    <div>
+                        <label>Start Date</label>
+                        <input type="date" name="start_date" required>
+                    </div>
+
+                    <div>
+                        <label>End Date</label>
+                        <input type="date" name="end_date" required>
+                    </div>
+                </div>
+
+                <label>Posting Frequency</label>
+                <select name="posting_frequency" required>
+                    <option value="3 posts per week">3 posts per week</option>
+                    <option value="5 posts per week">5 posts per week</option>
+                    <option value="Daily">Daily</option>
+                </select>
+
+                <label>Brand Tone</label>
+                <select name="brand_tone" required>
+                    <option value="Professional">Professional</option>
+                    <option value="Friendly and youthful">Friendly and youthful</option>
+                    <option value="Funny">Funny</option>
+                    <option value="Creative">Creative</option>
+                </select>
+
+                <label>Optional Focus</label>
+                <textarea name="optional_focus"
+                          placeholder="New product, offers, events..."></textarea>
+
+                <button type="submit" id="generateBtn">
+                    Generate AI Calendar
+                </button>
+
+            </form>
+
+            <p id="status"></p>
+        </section>
+
+        <section id="resultSection" class="result-section" hidden>
+            <h2>Generated Content Calendar</h2>
+            <div id="calendarResult"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Powered by Gemini AI | SocialSync AI</p>
+    </footer>
+
+    <script src="/static/js/calendar.js"></script>
+
+</body>
+</html>

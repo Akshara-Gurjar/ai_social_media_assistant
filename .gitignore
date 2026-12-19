@@ -1,0 +1,44 @@
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+venv/
+.env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# ML artifacts
+artifacts/
+# ZIP backups
+*.zip
+
+# Test cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+!artifacts/
+!artifacts/sentiment_model.pkl

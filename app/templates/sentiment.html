@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Analysis</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<main class="container">
+
+    <h1>AI Sentiment Analysis</h1>
+    <p>Analyze customer feedback using Machine Learning.</p>
+
+    <section>
+        <h2>Analyze Single Comment</h2>
+
+        <form id="sentimentForm">
+
+            <label for="comment">Enter Customer Comment</label>
+
+            <textarea
+                id="comment"
+                rows="4"
+                required
+                minlength="2"
+                maxlength="5000"
+                placeholder="Example: I love this product..."
+            ></textarea>
+
+            <button type="submit" id="analyzeButton">
+                Analyze Sentiment
+            </button>
+
+        </form>
+
+        <div id="singleResult" hidden>
+            <h3>Analysis Result</h3>
+            <p id="singleSentiment"></p>
+            <p id="singleConfidence"></p>
+        </div>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Batch Sentiment Analysis</h2>
+
+        <form id="batchForm">
+
+            <label for="batchComments">
+                Enter Comments (One comment per line)
+            </label>
+
+            <textarea
+                id="batchComments"
+                rows="6"
+                placeholder="I love this product&#10;The service was terrible&#10;The order arrived today"
+                required
+            ></textarea>
+
+            <button type="submit" id="batchButton">
+                Analyze All Comments
+            </button>
+
+        </form>
+
+        <div id="batchResult" hidden>
+            <h3>Batch Analysis Summary</h3>
+            <p id="batchSummary"></p>
+            <div id="batchResults"></div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Sentiment History</h2>
+
+        <button type="button" id="historyButton">
+            Load Sentiment History
+        </button>
+
+        <p id="historyStatus"></p>
+
+        <div id="historyResults"></div>
+    </section>
+
+</main>
+
+<script src="/static/js/sentiment.js"></script>
+
+</body>
+</html>
