@@ -1,23 +1,33 @@
 
 import joblib
-
 from pathlib import Path
 
 from app.modules.sentiment_analysis.preprocessing import preprocess_text
 
 
-BASE_DIR = Path(__file__).resolve().parents[3]
+# Project app directory
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+# Model location: app/artifacts/sentiment_model.pkl
 MODEL_PATH = BASE_DIR / "artifacts" / "sentiment_model.pkl"
+
+_model = None
 
 
 def load_model():
 
-    if not MODEL_PATH.exists():
-        raise FileNotFoundError(
-            "Sentiment model not found. Train the model first."
-        )
+    global _model
 
-    return joblib.load(MODEL_PATH)
+    if _model is None:
+
+        if not MODEL_PATH.exists():
+            raise FileNotFoundError(
+                f"Sentiment model not found at: {MODEL_PATH}"
+            )
+
+        _model = joblib.load(MODEL_PATH)
+
+    return _model
 
 
 def predict_sentiment(text: str):

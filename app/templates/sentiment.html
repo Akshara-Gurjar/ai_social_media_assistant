@@ -98,6 +98,18 @@
         </section>
 
         <section class="dashboard-card">
+            <h2>Upload CSV for Sentiment Analysis</h2>
+            <p>Upload a UTF-8 CSV file containing a column named <strong>comment</strong>. Maximum file size: 2 MB; maximum 100 comments.</p>
+            <form id="csvUploadForm">
+                <label for="sentimentCsv">Choose CSV file</label>
+                <input type="file" id="sentimentCsv" accept=".csv,text/csv" required>
+                <button type="submit" id="csvUploadButton">Analyze CSV</button>
+            </form>
+            <p id="csvUploadStatus" role="status"></p>
+            <div id="csvUploadResults" hidden></div>
+        </section>
+
+        <section class="dashboard-card">
 
             <h2>Sentiment History</h2>
 
