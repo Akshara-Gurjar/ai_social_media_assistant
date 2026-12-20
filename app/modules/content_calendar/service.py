@@ -1,4 +1,3 @@
-
 import json
 import re
 
@@ -8,30 +7,25 @@ from app.modules.content_calendar.schemas import CalendarResponse
 from app.database.connection import SessionLocal
 from app.database.models import ContentCalendar
 
+
 def create_calendar(data: dict):
-
-    # Generate prompt
+    """Generate and validate a calendar without persisting it."""
     prompt = calendar_prompt(data)
-
-    # Get response from Gemini
     ai_response = generate_ai_content(prompt)
-
-    # Remove Markdown code fences if present
     ai_response = re.sub(
-        r"^```(?:json)?\s*|\s*```$",
-        "",
-        ai_response.strip(),
-        flags=re.IGNORECASE
+        r"^```(?:json)?\s*|\s*```$", "", ai_response.strip(), flags=re.IGNORECASE
     )
+    try:
+        result = CalendarResponse.model_validate(json.loads(ai_response))
+    except (json.JSONDecodeError, ValueError) as error:
+        raise ValueError("AI returned an invalid calendar format. Please generate again.") from error
+    return result.model_dump(mode="json")
 
-    # Convert AI response into structured data
-    result = CalendarResponse.model_validate(
-        json.loads(ai_response)
-    )
 
-    # Save calendar in MySQL
+def save_calendar(data: dict, calendar_data: dict):
+    """Persist the user-reviewed calendar in MySQL."""
+    validated = CalendarResponse.model_validate(calendar_data)
     db = SessionLocal()
-
     try:
         record = ContentCalendar(
             business_name=data["business_name"],
@@ -44,23 +38,14 @@ def create_calendar(data: dict):
             posting_frequency=data["posting_frequency"],
             brand_tone=data["brand_tone"],
             optional_focus=data.get("optional_focus"),
-            generated_calendar=result.model_dump(mode="json")["calendar"]
+            generated_calendar=validated.model_dump(mode="json")["calendar"],
         )
-
         db.add(record)
         db.commit()
         db.refresh(record)
-
-        return {
-            "success": True,
-            "message": "AI calendar generated and saved!",
-            "calendar_id": record.id,
-            "data": result.model_dump(mode="json")
-        }
-
+        return {"success": True, "message": "Reviewed calendar saved successfully.", "calendar_id": record.id}
     except Exception:
         db.rollback()
         raise
-
     finally:
         db.close()

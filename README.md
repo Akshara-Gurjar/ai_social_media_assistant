@@ -227,3 +227,33 @@ Additional manual API verification:
 AI / Machine Learning Project – SocialSync AI
 
 GitHub: https://github.com/Akshara-Gurjar/ai_social_media_assistant
+
+## Calendar review and save workflow
+
+Calendar generation is a two-step process. `POST /api/calendar/generate` returns a validated draft without writing it to the database. Review and edit the generated fields in the browser, then `POST /api/calendar/save` persists the reviewed calendar in MySQL. Only calendars explicitly saved by the user appear in calendar history.
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Application health check |
+| GET | `/api/dashboard/stats` | Dashboard totals and sentiment counts |
+| POST | `/api/calendar/generate` | Generate an unsaved calendar draft |
+| POST | `/api/calendar/save` | Save the reviewed/edited calendar |
+| GET | `/api/calendar/history` | List saved calendars |
+| GET | `/api/calendar/history/{calendar_id}` | Get one saved calendar |
+| POST | `/api/captions/generate` | Generate caption variations |
+| POST | `/api/captions/save` | Save an edited caption |
+| GET | `/api/captions/history` | List saved captions |
+| POST | `/api/sentiment/predict` | Analyze one comment |
+| POST | `/api/sentiment/predict/batch` | Analyze multiple comments |
+| POST | `/api/sentiment/upload-csv` | Analyze comments from CSV |
+| GET | `/api/sentiment/history` | View saved sentiment results |
+
+## Security and configuration
+
+Copy `.env.example` to `.env` and add local credentials/API keys. `.env` is excluded through `.gitignore`; never commit secrets. The Gemini client uses a 30-second request timeout and retries temporary service/rate-limit failures.
+
+## Scope and limitations
+
+This prototype generates and saves drafts; it does not connect to social accounts or automatically publish posts. Sentiment predictions are model estimates and may misclassify sarcasm, slang, mixed-language comments, or context-dependent feedback. Review AI-generated content before using it publicly.

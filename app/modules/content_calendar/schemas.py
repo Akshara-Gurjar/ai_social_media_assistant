@@ -39,3 +39,6 @@ class CalendarResponse(BaseModel):
     business_name: str
     platform: str
     calendar: list[CalendarPost]
+class CalendarSaveRequest(BaseModel):
+    request: CalendarRequest
+    calendar: CalendarResponse

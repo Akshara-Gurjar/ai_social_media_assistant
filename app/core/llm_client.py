@@ -2,10 +2,12 @@
 import time
 
 from google import genai
+from google.genai import types
 from app.config import settings
 
 client = genai.Client(
-    api_key=settings.GEMINI_API_KEY
+    api_key=settings.GEMINI_API_KEY,
+    http_options=types.HttpOptions(timeout=30000)
 )
 
 def generate_ai_content(prompt: str) -> str:
@@ -48,9 +50,9 @@ def generate_ai_content(prompt: str) -> str:
 
             wait_time = 2 ** (attempt + 1)
 
-            print(
-                f"Gemini temporarily unavailable. "
-                f"Retrying in {wait_time} seconds..."
+            import logging
+            logging.getLogger(__name__).warning(
+                "Gemini temporarily unavailable; retrying in %s seconds", wait_time
             )
 
             time.sleep(wait_time)
