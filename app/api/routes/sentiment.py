@@ -18,43 +18,34 @@ from app.modules.sentiment_analysis.schemas import (
 
 from app.modules.sentiment_analysis.predict import predict_sentiment
 
-
 router = APIRouter(
     prefix="/api/sentiment",
     tags=["AI Sentiment Analysis"]
 )
 
-
 MAX_COMMENTS = 100
 MAX_FILE_SIZE = 2 * 1024 * 1024
 
-
 def save_result(result: dict, db: Session):
     """Save one sentiment prediction in the database."""
-
     record = SentimentResult(
         text=result["text"],
         sentiment=result["sentiment"],
         confidence=result["confidence"]
     )
-
     db.add(record)
     return record
 
-
 def get_summary(results: list):
     """Calculate positive, negative and neutral counts."""
-
     positive = sum(
         1 for item in results
         if item["sentiment"].lower() == "positive"
     )
-
     negative = sum(
         1 for item in results
         if item["sentiment"].lower() == "negative"
     )
-
     neutral = sum(
         1 for item in results
         if item["sentiment"].lower() == "neutral"
@@ -68,10 +59,8 @@ def get_summary(results: list):
         "results": results
     }
 
-
 def parse_csv_comments(content: bytes):
     """Read comments from an uploaded CSV file."""
-
     try:
         decoded_content = content.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -125,7 +114,6 @@ def parse_csv_comments(content: bytes):
 
     return comments
 
-
 @router.post("/predict", response_model=SentimentResponse)
 def analyze_sentiment(
     request: SentimentRequest,
@@ -133,28 +121,18 @@ def analyze_sentiment(
 ):
     try:
         result = predict_sentiment(request.text)
-
         save_result(result, db)
         db.commit()
-
         return result
 
     except ValueError as error:
         db.rollback()
-        raise HTTPException(
-            status_code=400,
-            detail=str(error)
-        )
+        raise HTTPException(status_code=400, detail=str(error))
 
     except Exception as error:
         db.rollback()
         traceback.print_exc()
-
-        raise HTTPException(
-            status_code=500,
-            detail=str(error)
-        )
-
+        raise HTTPException(status_code=500, detail=str(error))
 
 @router.post("/predict/batch", response_model=SentimentBatchResponse)
 def analyze_batch_sentiment(
@@ -165,7 +143,6 @@ def analyze_batch_sentiment(
         results = []
 
         for comment in request.comments:
-
             if not comment.strip():
                 continue
 
@@ -177,25 +154,16 @@ def analyze_batch_sentiment(
             raise ValueError("No valid comments provided.")
 
         db.commit()
-
         return get_summary(results)
 
     except ValueError as error:
         db.rollback()
-        raise HTTPException(
-            status_code=400,
-            detail=str(error)
-        )
+        raise HTTPException(status_code=400, detail=str(error))
 
     except Exception as error:
         db.rollback()
         traceback.print_exc()
-
-        raise HTTPException(
-            status_code=500,
-            detail=str(error)
-        )
-
+        raise HTTPException(status_code=500, detail=str(error))
 
 @router.post("/upload-csv", response_model=SentimentBatchResponse)
 async def upload_csv(
@@ -215,7 +183,7 @@ async def upload_csv(
                 detail="Only CSV files are allowed."
             )
 
-        content = await file.read()
+        content = await file.read(MAX_FILE_SIZE + 1)
 
         if not content:
             raise HTTPException(
@@ -230,17 +198,14 @@ async def upload_csv(
             )
 
         comments = parse_csv_comments(content)
-
         results = []
 
         for comment in comments:
             result = predict_sentiment(comment)
-
             results.append(result)
             save_result(result, db)
 
         db.commit()
-
         return get_summary(results)
 
     except HTTPException:
@@ -249,23 +214,15 @@ async def upload_csv(
 
     except ValueError as error:
         db.rollback()
-        raise HTTPException(
-            status_code=400,
-            detail=str(error)
-        )
+        raise HTTPException(status_code=400, detail=str(error))
 
     except Exception as error:
         db.rollback()
         traceback.print_exc()
-
-        raise HTTPException(
-            status_code=500,
-            detail=str(error)
-        )
+        raise HTTPException(status_code=500, detail=str(error))
 
     finally:
         await file.close()
-
 
 @router.get("/history")
 def sentiment_history(
@@ -299,9 +256,4 @@ def sentiment_history(
 
     except Exception as error:
         traceback.print_exc()
-
-        raise HTTPException(
-            status_code=500,
-            detail=str(error)
-        )
-
+        raise HTTPException(status_code=500, detail=str(error))
