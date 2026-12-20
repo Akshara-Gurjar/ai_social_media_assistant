@@ -4,90 +4,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Social Media Marketing Assistant</title>
+
+    <title>Content Calendar | SocialSync AI</title>
+
     <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+
+    <style>
+        .calendar-intro {
+            margin-bottom: 25px;
+        }
+
+        .calendar-intro .eyebrow {
+            color: #A17B3D;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+        }
+
+        .calendar-intro p {
+            color: #737F79;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .calendar-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 22px;
+        }
+
+        .calendar-form .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .calendar-form button {
+            grid-column: 1 / -1;
+        }
+
+        .calendar-note {
+            margin-top: 17px;
+            padding: 14px 17px;
+            background: #F0F6F0;
+            border: 1px solid #DFEADF;
+            border-radius: 12px;
+            color: #557064;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .calendar-form {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-form .full-width,
+            .calendar-form button {
+                grid-column: auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header class="header">
         <h1>SocialSync AI</h1>
         <p>AI-Powered Social Media Marketing Assistant</p>
+        <p class="dashboard-tagline">PLAN • CREATE • ANALYZE • GROW</p>
+
+        <nav class="navigation">
+            <a href="/">Dashboard</a>
+            <a href="/calendar" class="active">Content Calendar</a>
+            <a href="/captions">Caption Generator</a>
+            <a href="/sentiment">Sentiment Analysis</a>
+            <a href="/history">History</a>
+        </nav>
     </header>
 
     <main class="container">
 
+        <section class="welcome-section calendar-intro">
+            <p class="eyebrow">YOUR CONTENT STRATEGY STARTS HERE</p>
+            <h2>Create Your Content Calendar</h2>
+            <p>
+                Build a smarter social media strategy with an AI-powered
+                content calendar designed around your business, audience
+                and marketing goals.
+            </p>
+        </section>
+
         <section class="form-section">
+
             <h2>Generate Content Calendar</h2>
-            <p>Enter your business details to create an AI-powered calendar.</p>
 
-            <form id="calendarForm">
+            <p>
+                Share your business details and preferences to create
+                a personalized posting plan.
+            </p>
 
-                <label>Business Name</label>
-                <input type="text" name="business_name" required
-                       placeholder="Urban Brew Cafe">
+            <form id="calendarForm" class="calendar-form">
 
-                <label>Business Description</label>
-                <textarea name="business_description" required
-                          placeholder="Describe your business"></textarea>
-
-                <label>Target Audience</label>
-                <input type="text" name="target_audience" required
-                       placeholder="Students aged 18 to 35">
-
-                <label>Social Media Platform</label>
-                <select name="platform" required>
-                    <option value="Instagram">Instagram</option>
-                    <option value="Facebook">Facebook</option>
-                    <option value="LinkedIn">LinkedIn</option>
-                    <option value="X">X</option>
-                </select>
-
-                <label>Marketing Goal</label>
-                <select name="marketing_goal" required>
-                    <option value="Brand Awareness">Brand Awareness</option>
-                    <option value="Engagement">Engagement</option>
-                    <option value="Lead Generation">Lead Generation</option>
-                    <option value="Sales">Sales</option>
-                </select>
-
-                <div class="date-row">
-                    <div>
-                        <label>Start Date</label>
-                        <input type="date" name="start_date" required>
-                    </div>
-
-                    <div>
-                        <label>End Date</label>
-                        <input type="date" name="end_date" required>
-                    </div>
+                <div>
+                    <label>Business Name</label>
+                    <input
+                        type="text"
+                        name="business_name"
+                        required
+                        placeholder="Urban Brew Cafe"
+                    >
                 </div>
 
-                <label>Posting Frequency</label>
-                <select name="posting_frequency" required>
-                    <option value="3 posts per week">3 posts per week</option>
-                    <option value="5 posts per week">5 posts per week</option>
-                    <option value="Daily">Daily</option>
-                </select>
+                <div>
+                    <label>Target Audience</label>
+                    <input
+                        type="text"
+                        name="target_audience"
+                        required
+                        placeholder="Students aged 18 to 35"
+                    >
+                </div>
 
-                <label>Brand Tone</label>
-                <select name="brand_tone" required>
-                    <option value="Professional">Professional</option>
-                    <option value="Friendly and youthful">Friendly and youthful</option>
-                    <option value="Funny">Funny</option>
-                    <option value="Creative">Creative</option>
-                </select>
+                <div class="full-width">
+                    <label>Business Description</label>
+                    <textarea
+                        name="business_description"
+                        required
+                        placeholder="Describe your business, products or services"
+                    ></textarea>
+                </div>
 
-                <label>Optional Focus</label>
-                <textarea name="optional_focus"
-                          placeholder="New product, offers, events..."></textarea>
+                <div>
+                    <label>Social Media Platform</label>
+                    <select name="platform" required>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="LinkedIn">LinkedIn</option>
+                        <option value="X">X</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Marketing Goal</label>
+                    <select name="marketing_goal" required>
+                        <option value="Brand Awareness">Brand Awareness</option>
+                        <option value="Engagement">Engagement</option>
+                        <option value="Lead Generation">Lead Generation</option>
+                        <option value="Sales">Sales</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Start Date</label>
+                    <input type="date" name="start_date" required>
+                </div>
+
+                <div>
+                    <label>End Date</label>
+                    <input type="date" name="end_date" required>
+                </div>
+
+                <div>
+                    <label>Posting Frequency</label>
+                    <select name="posting_frequency" required>
+                        <option value="3 posts per week">3 posts per week</option>
+                        <option value="5 posts per week">5 posts per week</option>
+                        <option value="Daily">Daily</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Brand Tone</label>
+                    <select name="brand_tone" required>
+                        <option value="Professional">Professional</option>
+                        <option value="Friendly and youthful">Friendly and youthful</option>
+                        <option value="Funny">Funny</option>
+                        <option value="Creative">Creative</option>
+                    </select>
+                </div>
+
+                <div class="full-width">
+                    <label>Optional Focus</label>
+                    <textarea
+                        name="optional_focus"
+                        placeholder="New product, offers, events..."
+                    ></textarea>
+                </div>
 
                 <button type="submit" id="generateBtn">
-                    Generate AI Calendar
+                    Generate AI Calendar →
                 </button>
 
             </form>
 
+            <div class="calendar-note">
+                ✨ Your generated content will appear below after successful processing.
+            </div>
+
             <p id="status"></p>
+
         </section>
 
         <section id="resultSection" class="result-section" hidden>
@@ -99,6 +214,7 @@
 
     <footer>
         <p>Powered by Gemini AI | SocialSync AI</p>
+        <p>Intelligent Content. Meaningful Connections.</p>
     </footer>
 
     <script src="/static/js/calendar.js"></script>

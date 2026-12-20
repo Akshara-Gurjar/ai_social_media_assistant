@@ -4,93 +4,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Sentiment Analysis</title>
+
+    <title>AI Sentiment Analysis | SocialSync AI</title>
+
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
 <body>
 
-<main class="container">
+    <header class="header">
+        <div class="container">
+            <h1>SocialSync AI</h1>
+            <p>Your AI-Powered Social Media Marketing Assistant</p>
 
-    <h1>AI Sentiment Analysis</h1>
-    <p>Analyze customer feedback using Machine Learning.</p>
+            <nav class="navigation">
+                <a href="/">Dashboard</a>
+                <a href="/calendar">Content Calendar</a>
+                <a href="/captions">AI Captions</a>
+                <a href="/sentiment">Sentiment Analysis</a>
+                <a href="/history">History</a>
+            </nav>
+        </div>
+    </header>
 
-    <section>
-        <h2>Analyze Single Comment</h2>
+    <main class="container">
 
-        <form id="sentimentForm">
+        <section class="welcome-section">
+            <h2>AI Sentiment Analysis</h2>
+            <p>Analyze customer feedback using Machine Learning.</p>
+        </section>
 
-            <label for="comment">Enter Customer Comment</label>
+        <section class="dashboard-card">
 
-            <textarea
-                id="comment"
-                rows="4"
-                required
-                minlength="2"
-                maxlength="5000"
-                placeholder="Example: I love this product..."
-            ></textarea>
+            <h2>Analyze Single Comment</h2>
 
-            <button type="submit" id="analyzeButton">
-                Analyze Sentiment
+            <form id="sentimentForm">
+
+                <label for="comment">Enter Customer Comment</label>
+
+                <textarea
+                    id="comment"
+                    rows="4"
+                    required
+                    minlength="2"
+                    maxlength="5000"
+                    placeholder="Example: I love this product..."
+                ></textarea>
+
+                <button type="submit" id="analyzeButton">
+                    Analyze Sentiment
+                </button>
+
+            </form>
+
+            <div id="singleResult" hidden>
+                <h3>Analysis Result</h3>
+                <p id="singleSentiment"></p>
+                <p id="singleConfidence"></p>
+            </div>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h2>Batch Sentiment Analysis</h2>
+
+            <form id="batchForm">
+
+                <label for="batchComments">
+                    Enter Comments (One comment per line)
+                </label>
+
+                <textarea
+                    id="batchComments"
+                    rows="6"
+                    placeholder="I love this product&#10;The service was terrible&#10;The order arrived today"
+                    required
+                ></textarea>
+
+                <button type="submit" id="batchButton">
+                    Analyze All Comments
+                </button>
+
+            </form>
+
+            <div id="batchResult" hidden>
+                <h3>Batch Analysis Summary</h3>
+                <p id="batchSummary"></p>
+                <div id="batchResults"></div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h2>Sentiment History</h2>
+
+            <button type="button" id="historyButton">
+                Load Sentiment History
             </button>
 
-        </form>
+            <p id="historyStatus"></p>
 
-        <div id="singleResult" hidden>
-            <h3>Analysis Result</h3>
-            <p id="singleSentiment"></p>
-            <p id="singleConfidence"></p>
-        </div>
-    </section>
+            <div id="historyResults"></div>
 
-    <hr>
+        </section>
 
-    <section>
-        <h2>Batch Sentiment Analysis</h2>
+    </main>
 
-        <form id="batchForm">
-
-            <label for="batchComments">
-                Enter Comments (One comment per line)
-            </label>
-
-            <textarea
-                id="batchComments"
-                rows="6"
-                placeholder="I love this product&#10;The service was terrible&#10;The order arrived today"
-                required
-            ></textarea>
-
-            <button type="submit" id="batchButton">
-                Analyze All Comments
-            </button>
-
-        </form>
-
-        <div id="batchResult" hidden>
-            <h3>Batch Analysis Summary</h3>
-            <p id="batchSummary"></p>
-            <div id="batchResults"></div>
-        </div>
-    </section>
-
-    <hr>
-
-    <section>
-        <h2>Sentiment History</h2>
-
-        <button type="button" id="historyButton">
-            Load Sentiment History
-        </button>
-
-        <p id="historyStatus"></p>
-
-        <div id="historyResults"></div>
-    </section>
-
-</main>
-
-<script src="/static/js/sentiment.js"></script>
+    <script src="/static/js/sentiment.js"></script>
 
 </body>
 </html>

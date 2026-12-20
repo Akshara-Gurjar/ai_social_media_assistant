@@ -8,6 +8,7 @@
     <title>SocialSync AI | Dashboard</title>
 
     <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 
     <style>
         .stats-section {
@@ -73,26 +74,28 @@
 <body>
 
 <header class="header dashboard-header">
-    <h1>SocialSync AI</h1>
+    <h1>SocialSync AI.</h1>
     <p>AI-Powered Social Media Marketing Assistant</p>
-    <p class="dashboard-tagline">
-        Plan, Create, Analyze and Manage Your Social Media
-    </p>
+    <p class="dashboard-tagline">Plan. Create. Analyze. Grow.</p>
 </header>
 
 <main class="container dashboard-container">
 
     <section class="welcome-section">
-        <h2>Welcome to SocialSync AI</h2>
+        <h2>Welcome to SocialSync AI 👋</h2>
         <p>
-            Your all-in-one AI assistant for smarter social media marketing.
-            Choose a module to get started.
+            Your intelligent social media workspace. Create engaging content,
+            plan your marketing strategy and understand your audience with
+            AI-powered insights.
         </p>
     </section>
 
-    <!-- Live Dashboard Statistics -->
     <section class="stats-section">
-        <h2>Dashboard Overview</h2>
+
+        <div class="section-heading">
+            <h2>Dashboard Overview</h2>
+            <span class="live-label">● LIVE STATISTICS</span>
+        </div>
 
         <div class="stats-grid">
 
@@ -142,9 +145,9 @@
 
             </div>
         </div>
+
     </section>
 
-    <!-- Project Modules -->
     <section class="dashboard-grid">
 
         <article class="dashboard-card">
@@ -155,7 +158,7 @@
                 based on your business, audience and marketing goals.
             </p>
             <a href="/calendar" class="dashboard-button">
-                Generate Calendar
+                Generate Calendar →
             </a>
         </article>
 
@@ -167,7 +170,7 @@
                 brand tone and multiple variations.
             </p>
             <a href="/captions" class="dashboard-button">
-                Generate Captions
+                Generate Captions →
             </a>
         </article>
 
@@ -179,27 +182,26 @@
                 negative or neutral sentiment using Machine Learning.
             </p>
             <a href="/sentiment" class="dashboard-button">
-                Analyze Sentiment
+                Analyze Sentiment →
             </a>
         </article>
 
         <article class="dashboard-card">
             <div class="dashboard-icon">📊</div>
-            <h2>History</h2>
+            <h2>Activity History</h2>
             <p>
                 Access previously saved calendars, captions
                 and sentiment analysis results.
             </p>
             <a href="/history" class="dashboard-button">
-                View History
+                View History →
             </a>
         </article>
 
     </section>
 
-    <!-- Platform Features -->
     <section class="dashboard-info">
-        <h2>Platform Features</h2>
+        <h2>Built for Smarter Social Media Management</h2>
 
         <div class="feature-list">
             <p>✓ AI-powered content generation</p>
@@ -207,6 +209,7 @@
             <p>✓ Machine Learning sentiment prediction</p>
             <p>✓ MySQL-based result storage</p>
             <p>✓ Saved history and result management</p>
+            <p>✓ Centralized dashboard statistics</p>
         </div>
     </section>
 
@@ -214,9 +217,9 @@
 
 <footer>
     <p>Powered by Gemini AI | SocialSync AI</p>
+    <p>Intelligent Content. Meaningful Connections.</p>
 </footer>
 
-<!-- Load Live Dashboard Statistics -->
 <script>
     async function loadDashboardStats() {
         const message = document.getElementById("statsMessage");
@@ -257,10 +260,12 @@
             document.getElementById("neutralCount").textContent =
                 data.sentiment_counts.neutral;
 
-            message.textContent = "Dashboard statistics loaded successfully.";
+            message.textContent =
+                "Dashboard statistics loaded successfully.";
 
         } catch (error) {
             console.error("Dashboard Statistics Error:", error);
+
             message.textContent =
                 "Unable to load statistics. Please refresh the page.";
         }

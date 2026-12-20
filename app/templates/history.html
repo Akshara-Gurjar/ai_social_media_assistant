@@ -1,66 +1,104 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>History | SocialSync AI</title>
+    <title>Activity History | SocialSync AI</title>
 
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 
 <body>
 
-<header class="header">
-    <h1>SocialSync AI</h1>
-    <p>Complete Activity History</p>
+    <header class="header">
+        <div class="container">
 
-    <nav class="navigation">
-        <a href="/">Dashboard</a>
-        <a href="/calendar">Content Calendar</a>
-        <a href="/captions">Captions</a>
-        <a href="/sentiment">Sentiment Analysis</a>
-    </nav>
-</header>
+            <h1>SocialSync AI</h1>
+            <p>Complete Activity History</p>
 
-<main class="container">
+            <nav class="navigation">
+                <a href="/">Dashboard</a>
+                <a href="/calendar">Content Calendar</a>
+                <a href="/captions">AI Captions</a>
+                <a href="/sentiment">Sentiment Analysis</a>
+                <a href="/history">History</a>
+            </nav>
 
-    <!-- Calendar History -->
-    <section class="result-section">
-        <h2>📅 Saved Calendars</h2>
-        <p id="historyStatus">Loading calendar history...</p>
-        <div id="historyResult"></div>
-    </section>
+        </div>
+    </header>
 
-    <!-- Calendar Details -->
-    <section id="detailSection" class="result-section" hidden>
-        <h2>Calendar Details</h2>
-        <div id="detailResult"></div>
-    </section>
+    <main class="container">
 
-    <!-- Caption History -->
-    <section class="result-section">
-        <h2>✍️ Saved Caption History</h2>
-        <p id="captionHistoryStatus">Loading captions...</p>
-        <div id="captionHistoryResult"></div>
-    </section>
+        <section class="welcome-section">
+            <h2>Activity History</h2>
+            <p>
+                View and manage your previously generated
+                calendars, captions and sentiment analyses.
+            </p>
+        </section>
 
-    <!-- Sentiment History -->
-    <section class="result-section">
-        <h2>🧠 Sentiment Analysis History</h2>
-        <p id="sentimentHistoryStatus">
-            Loading sentiment history...
-        </p>
-        <div id="sentimentHistoryResult"></div>
-    </section>
+        <!-- Calendar History -->
+        <section class="dashboard-card result-section">
 
-</main>
+            <h2>📅 Saved Calendars</h2>
 
-<footer>
-    <p>Powered by Gemini AI | SocialSync AI</p>
-</footer>
+            <p id="historyStatus">
+                Loading calendar history...
+            </p>
 
-<script src="/static/js/history.js"></script>
+            <div id="historyResult"></div>
+
+        </section>
+
+        <!-- Calendar Details -->
+        <section
+            id="detailSection"
+            class="dashboard-card result-section"
+            hidden
+        >
+
+            <h2>Calendar Details</h2>
+
+            <div id="detailResult"></div>
+
+        </section>
+
+        <!-- Caption History -->
+        <section class="dashboard-card result-section">
+
+            <h2>✍️ Saved Caption History</h2>
+
+            <p id="captionHistoryStatus">
+                Loading captions...
+            </p>
+
+            <div id="captionHistoryResult"></div>
+
+        </section>
+
+        <!-- Sentiment History -->
+        <section class="dashboard-card result-section">
+
+            <h2>🧠 Sentiment Analysis History</h2>
+
+            <p id="sentimentHistoryStatus">
+                Loading sentiment history...
+            </p>
+
+            <div id="sentimentHistoryResult"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="container">
+        <p>Powered by Gemini AI | SocialSync AI</p>
+    </footer>
+
+    <script src="/static/js/history.js"></script>
 
 </body>
 </html>

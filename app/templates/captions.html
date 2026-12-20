@@ -4,73 +4,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Caption Generator</title>
+
+    <title>AI Caption Generator | SocialSync AI</title>
+
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
 <body>
 
+    <header class="header">
+        <div class="container">
+            <h1>SocialSync AI</h1>
+            <p>Your AI-Powered Social Media Marketing Assistant</p>
+
+            <nav class="navigation">
+                <a href="/">Dashboard</a>
+                <a href="/calendar">Content Calendar</a>
+                <a href="/captions">AI Captions</a>
+                <a href="/sentiment">Sentiment Analysis</a>
+                <a href="/history">History</a>
+            </nav>
+        </div>
+    </header>
+
     <main class="container">
-        <h1>AI Caption Generator</h1>
-        <p>Generate creative captions for your social media.</p>
 
-        <form id="captionForm">
-            <label>Platform</label>
-            <select id="platform" required>
-                <option value="Instagram">Instagram</option>
-                <option value="Facebook">Facebook</option>
-                <option value="LinkedIn">LinkedIn</option>
-                <option value="X">X</option>
-            </select>
+        <section class="welcome-section">
+            <h2>AI Caption Generator</h2>
+            <p>
+                Generate creative and engaging captions
+                for your social media platforms.
+            </p>
+        </section>
 
-            <label>Topic</label>
-            <textarea id="topic" required placeholder="Enter your topic"></textarea>
+        <section class="dashboard-card">
 
-            <label>Brand Tone</label>
-            <select id="brandTone" required>
-                <option value="Friendly and creative">Friendly and creative</option>
-                <option value="Professional">Professional</option>
-                <option value="Funny">Funny</option>
-                <option value="Inspirational">Inspirational</option>
-                <option value="Casual">Casual</option>
-            </select>
+            <form id="captionForm">
 
-            <label>Target Audience</label>
-            <input id="targetAudience" required
-                   placeholder="Students and young professionals">
+                <label for="platform">Platform</label>
+                <select id="platform" required>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="X">X</option>
+                </select>
 
-            <label>Marketing Goal</label>
-            <select id="marketingGoal">
-                <option value="Brand awareness">Brand awareness</option>
-                <option value="Engagement">Engagement</option>
-                <option value="Lead generation">Lead generation</option>
-                <option value="Sales">Sales</option>
-            </select>
+                <label for="topic">Topic</label>
+                <textarea
+                    id="topic"
+                    required
+                    placeholder="Enter your topic">
+                </textarea>
 
-            <label>Keywords (Optional)</label>
-            <input id="keywords" placeholder="Coffee, cafe, launch">
+                <label for="brandTone">Brand Tone</label>
+                <select id="brandTone" required>
+                    <option value="Friendly and creative">Friendly and creative</option>
+                    <option value="Professional">Professional</option>
+                    <option value="Funny">Funny</option>
+                    <option value="Inspirational">Inspirational</option>
+                    <option value="Casual">Casual</option>
+                </select>
 
-            <label>Number of Variations</label>
-            <select id="variations">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3" selected>3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select>
+                <label for="targetAudience">Target Audience</label>
+                <input
+                    id="targetAudience"
+                    required
+                    placeholder="Students and young professionals">
 
-            <button type="submit" id="generateButton">
-                Generate AI Captions
-            </button>
-        </form>
+                <label for="marketingGoal">Marketing Goal</label>
+                <select id="marketingGoal">
+                    <option value="Brand awareness">Brand awareness</option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Lead generation">Lead generation</option>
+                    <option value="Sales">Sales</option>
+                </select>
 
-        <p id="statusMessage"></p>
+                <label for="keywords">Keywords (Optional)</label>
+                <input
+                    id="keywords"
+                    placeholder="Coffee, cafe, launch">
 
-        <section id="resultsSection" hidden>
+                <label for="variations">Number of Variations</label>
+                <select id="variations">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+
+                <button type="submit" id="generateButton">
+                    Generate AI Captions
+                </button>
+
+            </form>
+
+            <p id="statusMessage"></p>
+
+        </section>
+
+        <section id="resultsSection" class="dashboard-card" hidden>
             <h2>Generated Captions</h2>
             <div id="captionResults"></div>
         </section>
+
     </main>
 
     <script src="/static/js/captions.js"></script>
+
 </body>
 </html>

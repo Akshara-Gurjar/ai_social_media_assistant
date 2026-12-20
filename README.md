@@ -1,75 +1,92 @@
-﻿# SocialSync AI - AI-Powered Social Media Assistant
+﻿# SocialSync AI – AI-Powered Social Media Assistant
 
-SocialSync AI is a web-based AI application designed to simplify social media content planning, caption generation, and customer sentiment analysis using Machine Learning.
+SocialSync AI is an AI-powered web application designed to simplify social media marketing through content calendar generation, AI caption generation, and customer sentiment analysis.
+
+The application helps businesses and content creators plan social media content, generate engaging captions, and understand customer feedback using Machine Learning and Natural Language Processing.
 
 ## Features
 
-### 1. Content Calendar
-- Create and save social media content calendars.
-- Plan content ideas for different platforms.
-- Store calendar records in MySQL.
+### 1. AI Content Calendar
+- Generate social media content calendars.
+- Customize business details, target audience, platform, and marketing goals.
+- Generate content topics, post formats, content pillars, and CTAs.
+- Save generated calendars in MySQL.
+- View previously generated calendars.
 
 ### 2. AI Caption Generator
-- Generate social media captions based on topic and requirements.
-- Support different platforms, brand tones, and target audiences.
-- Save and view caption history.
+- Generate multiple social media captions.
+- Customize platform, topic, brand tone, and target audience.
+- Generate relevant hashtags.
+- Save generated captions.
+- Access caption history.
 
 ### 3. Sentiment Analysis
 - Analyze individual customer comments.
 - Perform batch sentiment analysis.
-- Classify feedback as Positive, Negative, or Neutral.
+- Classify feedback into Positive, Negative, and Neutral.
 - Display prediction confidence scores.
-- Store sentiment results in MySQL.
+- Save sentiment predictions in MySQL.
+- View previous sentiment analyses.
 
 ### 4. Dashboard
-- View total calendars, captions, and sentiment analyses.
-- Display sentiment distribution.
-- Access saved activity and history.
+- View application activity and statistics.
+- Monitor generated calendars, captions, and sentiment analyses.
+- Access application features from one dashboard.
 
-### 5. History Management
-- View previously saved calendars.
-- Access generated captions.
-- Review past sentiment predictions.
+### 5. Activity History
+- View saved content calendars.
+- Review generated captions.
+- Access previous sentiment predictions.
+- Retrieve previously saved activity.
 
 ## Technology Stack
 
 | Component | Technology |
 |---|---|
-| Backend | Python, FastAPI |
+| Programming Language | Python |
+| Backend Framework | FastAPI |
 | Frontend | HTML, CSS, JavaScript |
 | Database | MySQL |
 | Machine Learning | Scikit-learn |
 | NLP | TF-IDF |
-| Models | Logistic Regression, Linear SVC |
+| ML Algorithms | Logistic Regression, Linear SVC |
 | Model Storage | Joblib |
-| Environment | uv |
+| Environment Management | uv |
+| API Documentation | Swagger UI |
+| Testing | Pytest |
 
 ## Project Structure
 
 ```text
 ai_social_media_assistant/
-â”‚
-â”œâ”€â”€ app/
-â”‚   â”œâ”€â”€ api/
-â”‚   â”œâ”€â”€ core/
-â”‚   â”œâ”€â”€ database/
-â”‚   â”œâ”€â”€ modules/
-â”‚   â”‚   â”œâ”€â”€ caption_generator/
-â”‚   â”‚   â”œâ”€â”€ content_calendar/
-â”‚   â”‚   â””â”€â”€ sentiment_analysis/
-â”‚   â”œâ”€â”€ static/
-â”‚   â”œâ”€â”€ templates/
-â”‚   â”œâ”€â”€ config.py
-â”‚   â””â”€â”€ main.py
-â”‚
-â”œâ”€â”€ artifacts/
-â”œâ”€â”€ data/
-â”œâ”€â”€ src/
-â”œâ”€â”€ tests/
-â”œâ”€â”€ create_dataset.py
-â”œâ”€â”€ pyproject.toml
-â”œâ”€â”€ uv.lock
-â””â”€â”€ README.md
+│
+├── app/
+│   ├── api/
+│   ├── core/
+│   ├── database/
+│   ├── modules/
+│   │   ├── caption_generator/
+│   │   ├── content_calendar/
+│   │   └── sentiment_analysis/
+│   ├── static/
+│   ├── templates/
+│   ├── config.py
+│   └── main.py
+│
+├── artifacts/
+│   └── sentiment_model.pkl
+│
+├── data/
+├── src/
+├── tests/
+│   ├── test_calendar.py
+│   ├── test_captions.py
+│   └── test_sentiment.py
+│
+├── create_dataset.py
+├── pyproject.toml
+├── uv.lock
+└── README.md
 ```
 
 ## Installation and Setup
@@ -83,7 +100,7 @@ cd ai_social_media_assistant
 
 ### 2. Install Dependencies
 
-Install uv if it is not already installed, then run:
+Install uv and run:
 
 ```bash
 uv sync --link-mode=copy
@@ -91,21 +108,25 @@ uv sync --link-mode=copy
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file in the project root and configure the required database and application settings.
+Create a `.env` file in the project root.
 
-Use `.env.example` as a template if provided.
+Configure the required database and application settings according to your project configuration.
 
-Do not upload passwords, API keys, or database credentials to GitHub.
+Never upload database passwords, API keys, or other secrets to GitHub.
 
 ### 4. Configure MySQL
 
-Create the required MySQL database and configure the connection settings in `.env`.
+- Start MySQL Server.
+- Create the required project database.
+- Configure the database connection in `.env`.
 
 ### 5. Train Sentiment Model
 
 ```bash
-uv run python -m app.modules.sentiment_analysis.train
+uv run --link-mode=copy python -m app.modules.sentiment_analysis.train
 ```
+
+The trained model is saved in the `artifacts` directory.
 
 ### 6. Run Application
 
@@ -115,23 +136,30 @@ uv run --link-mode=copy uvicorn app.main:app --reload
 
 ## Application URLs
 
-| Page | URL |
+| Feature | URL |
 |---|---|
 | Dashboard | http://127.0.0.1:8000/ |
 | Content Calendar | http://127.0.0.1:8000/calendar |
 | Caption Generator | http://127.0.0.1:8000/captions |
 | Sentiment Analysis | http://127.0.0.1:8000/sentiment |
-| History | http://127.0.0.1:8000/history |
-| API Documentation | http://127.0.0.1:8000/docs |
+| Activity History | http://127.0.0.1:8000/history |
+| Swagger API Documentation | http://127.0.0.1:8000/docs |
 | Health Check | http://127.0.0.1:8000/health |
 
-## Machine Learning Evaluation
+## Machine Learning Workflow
 
-The sentiment analysis module compares Logistic Regression and Linear SVC using TF-IDF features.
+The sentiment analysis module uses TF-IDF for text feature extraction and compares two Machine Learning algorithms:
 
-Latest recorded evaluation:
+1. Logistic Regression
+2. Linear Support Vector Classifier (Linear SVC)
 
-| Metric | Score |
+The models are evaluated using stratified cross-validation and classification metrics.
+
+### Latest Model Evaluation
+
+Selected Model: **Linear SVC**
+
+| Evaluation Metric | Score |
 |---|---:|
 | Accuracy | 69.05% |
 | Macro Precision | 69.15% |
@@ -139,33 +167,63 @@ Latest recorded evaluation:
 | Macro F1 Score | 68.90% |
 | Cross-validation Macro F1 | 63.84% |
 
-The model classifies customer feedback into three sentiment categories: Positive, Negative, and Neutral.
+The model predicts three sentiment classes: Positive, Negative, and Neutral.
+
+*Note: These are the results from the current evaluation run. Performance may vary with changes to the dataset or training configuration.*
 
 ## API Endpoints
 
-- `POST /api/sentiment/predict` â€“ Analyze a single comment.
-- `POST /api/sentiment/batch` â€“ Analyze multiple comments.
-- Additional calendar and caption APIs are available in Swagger documentation.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/sentiment/predict` | Analyze a single comment |
+| POST | `/api/sentiment/batch` | Analyze multiple comments |
+| POST | `/api/captions/generate` | Generate AI captions |
+| POST | `/api/calendar/generate` | Generate content calendar |
 
-## Testing
+Additional endpoints can be explored through Swagger UI at `/docs`.
 
-Run project tests using:
+## Testing and Verification
+
+Run automated tests:
 
 ```bash
-uv run pytest -v
+uv run --link-mode=copy pytest -v
 ```
+
+### Latest Testing Results
+
+| Test | Result |
+|---|---|
+| Calendar valid request | PASSED |
+| Calendar invalid dates | PASSED |
+| Caption valid request | PASSED |
+| Caption short topic | PASSED |
+| Sentiment valid request | PASSED |
+| Sentiment preprocessing | PASSED |
+| Batch sentiment request | PASSED |
+| Empty batch comments | PASSED |
+
+**Automated Test Summary: 8 Passed**
+
+Additional manual API verification:
+- Empty sentiment input rejected with HTTP 422.
+- Valid sentiment prediction returned HTTP 200.
+- Caption generation returned HTTP 200 with three variations.
+- Calendar generation returned HTTP 200 and saved the calendar.
+- Saved calendar records remained available after restarting the application.
 
 ## Future Enhancements
 
-- Improve sentiment model performance with a larger dataset.
-- Add more social media platform integrations.
+- Improve model performance using a larger and more diverse dataset.
+- Integrate social media publishing platforms.
 - Add advanced analytics and visual reports.
-- Improve content recommendations.
-- Add user authentication and role-based access.
+- Improve AI-based content recommendations.
+- Extend application security and authentication features.
 
 ## Author
 
 **Akshara Gurjar**
 
-AI / Machine Learning Project â€“ SocialSync AI
+AI / Machine Learning Project – SocialSync AI
 
+GitHub: https://github.com/Akshara-Gurjar/ai_social_media_assistant
